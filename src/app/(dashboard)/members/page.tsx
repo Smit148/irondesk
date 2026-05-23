@@ -5,6 +5,7 @@ import { Search, Filter, MoreVertical, Phone, Mail, MessageCircle, UserPlus } fr
 import { MOCK_MEMBERS } from "@/lib/mock-data";
 import { StatusChip } from "@/components/ui/status-chip";
 import { formatPhone, getWhatsAppLink, formatDate } from "@/lib/utils";
+import { useToast } from "@/contexts/toast-context";
 import Link from "next/link";
 
 type FilterType = "All" | "Active" | "Expiring" | "Expired" | "PT Clients";
@@ -12,6 +13,7 @@ type FilterType = "All" | "Active" | "Expiring" | "Expired" | "PT Clients";
 export default function MembersPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filter, setFilter] = useState<FilterType>("All");
+  const { addToast } = useToast();
 
   const filteredMembers = useMemo(() => {
     return MOCK_MEMBERS.filter((member) => {
@@ -52,7 +54,10 @@ export default function MembersPage() {
             Manage your gym members, memberships, and PT clients.
           </p>
         </div>
-        <button className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:scale-[1.02] min-h-[44px]">
+        <button
+          onClick={() => addToast({ type: 'info', title: 'Add Member', message: 'Member registration form coming soon!' })}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:scale-[1.02] min-h-[44px]"
+        >
           <UserPlus className="h-4 w-4" />
           Add Member
         </button>
@@ -112,11 +117,13 @@ export default function MembersPage() {
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-full bg-white/[0.08] flex items-center justify-center text-[#FF4D00] font-bold border border-white/[0.1]">
+                        <Link href={`/members/${member.id}`} className="h-10 w-10 rounded-full bg-white/[0.08] flex items-center justify-center text-[#FF4D00] font-bold border border-white/[0.1] hover:scale-105 transition-transform">
                           {member.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
-                        </div>
+                        </Link>
                         <div>
-                          <p className="font-medium text-white">{member.name}</p>
+                          <Link href={`/members/${member.id}`} className="font-medium text-white hover:text-[#FF4D00] transition-colors">
+                            {member.name}
+                          </Link>
                           <p className="text-xs text-neutral-500">ID: {member.id}</p>
                         </div>
                       </div>
@@ -170,7 +177,10 @@ export default function MembersPage() {
                         >
                           <MessageCircle className="h-4 w-4" />
                         </Link>
-                        <button className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/[0.05] rounded-xl transition-colors">
+                        <button
+                          onClick={() => addToast({ type: 'info', title: member.name, message: 'Member actions menu coming soon!' })}
+                          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/[0.05] rounded-xl transition-colors"
+                        >
                           <MoreVertical className="h-4 w-4" />
                         </button>
                       </div>

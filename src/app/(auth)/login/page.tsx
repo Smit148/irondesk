@@ -36,27 +36,6 @@ export default function LoginPage() {
         <p className="text-neutral-400">Sign in to manage your gym</p>
       </div>
 
-      {/* Role Selector */}
-      <div className="mb-6">
-        <label className="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-3 block">Select Role</label>
-        <div className="grid grid-cols-2 gap-2">
-          {(["owner", "receptionist", "trainer", "member"] as UserRole[]).map((role) => (
-            <button
-              key={role}
-              onClick={() => setSelectedRole(role)}
-              className={cn(
-                "py-2.5 px-3 rounded-xl text-sm font-medium capitalize transition-all min-h-[44px] border",
-                selectedRole === role
-                  ? "bg-[#FF4D00]/10 text-[#FF4D00] border-[#FF4D00]/30 shadow-[0_0_10px_rgba(255,77,0,0.1)]"
-                  : "bg-white/[0.03] text-neutral-400 border-white/[0.06] hover:bg-white/[0.06] hover:text-white"
-              )}
-            >
-              {role}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Login Method Toggle */}
       <div className="flex bg-white/[0.03] rounded-xl p-1 mb-6 border border-white/[0.06]">
         <button

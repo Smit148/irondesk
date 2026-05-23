@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { MOCK_TRAINERS } from "@/lib/mock-data";
 import { Plus, Star, Users, Phone, Mail, Award, Search, MoreVertical } from "lucide-react";
+import { useToast } from "@/contexts/toast-context";
 
 export default function TrainersPage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const { addToast } = useToast();
 
   const filteredTrainers = MOCK_TRAINERS.filter(
     (trainer) =>
@@ -31,7 +33,10 @@ export default function TrainersPage() {
               className="w-full sm:w-64 bg-white/[0.05] border border-white/[0.08] text-white rounded-xl pl-10 pr-4 py-2 min-h-[44px] focus:outline-none focus:border-[#FF4D00] transition-colors placeholder:text-neutral-600"
             />
           </div>
-          <button className="flex items-center gap-2 bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] text-white px-4 py-2 rounded-xl hover:opacity-90 transition-opacity min-h-[44px] whitespace-nowrap">
+          <button
+            onClick={() => addToast({ type: 'info', title: 'Add Trainer', message: 'Trainer registration form coming soon!' })}
+            className="flex items-center gap-2 bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] text-white px-4 py-2 rounded-xl hover:opacity-90 transition-opacity min-h-[44px] whitespace-nowrap"
+          >
             <Plus className="w-5 h-5" />
             <span className="font-medium hidden sm:inline">Add Trainer</span>
           </button>
@@ -54,7 +59,10 @@ export default function TrainersPage() {
                   <p className="text-sm text-[#FF4D00]">{trainer.specialization}</p>
                 </div>
               </div>
-              <button className="text-neutral-500 hover:text-white transition-colors p-1">
+              <button
+                onClick={() => addToast({ type: 'info', title: trainer.name, message: 'Trainer actions coming soon!' })}
+                className="text-neutral-500 hover:text-white transition-colors p-1"
+              >
                 <MoreVertical className="w-5 h-5" />
               </button>
             </div>
@@ -148,7 +156,10 @@ export default function TrainersPage() {
                   </>
                 )}
               </div>
-              <button className="text-sm font-medium text-white hover:text-[#FF4D00] transition-colors">
+              <button
+                onClick={() => addToast({ type: 'info', title: trainer.name, message: 'Trainer profile view coming soon!' })}
+                className="text-sm font-medium text-white hover:text-[#FF4D00] transition-colors"
+              >
                 View Profile
               </button>
             </div>

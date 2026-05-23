@@ -2,13 +2,19 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowLeft, Building2, User, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/contexts/toast-context";
+import { useAuth } from "@/contexts/auth-context";
 
 const STEPS = ["Gym Details", "Owner Details", "Choose Plan"];
 
 export default function SignupPage() {
   const [step, setStep] = useState(0);
+  const router = useRouter();
+  const { addToast } = useToast();
+  const { login } = useAuth();
 
   return (
     <div className="animate-fade-in">
@@ -143,7 +149,7 @@ export default function SignupPage() {
           </button>
         )}
         <button
-          onClick={() => step < 2 ? setStep(step + 1) : null}
+          onClick={() => { if (step < 2) { setStep(step + 1); } else { login('owner'); addToast({ type: 'success', title: 'Welcome to IronDesk!', message: 'Your gym account has been created successfully.' }); router.push('/'); } }}
           className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] text-white font-semibold text-sm flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(255,77,0,0.4)] transition-all min-h-[48px] group"
         >
           {step < 2 ? "Continue" : "Create Account"}

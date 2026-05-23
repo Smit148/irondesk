@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Settings as SettingsIcon, Building2, CreditCard, Bell, Palette, MapPin, Save, Plus, Pencil, Trash2, Phone, Mail, Globe, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MEMBERSHIP_PLANS } from "@/lib/types";
+import { useToast } from "@/contexts/toast-context";
 import { formatCurrency } from "@/lib/utils";
 
 const TABS = [
@@ -34,8 +35,11 @@ function InputField({ label, value, placeholder, type = "text", icon }: { label:
 }
 
 export default function SettingsPage() {
+  const { addToast } = useToast();
   const [activeTab, setActiveTab] = useState("general");
   const [darkMode, setDarkMode] = useState(true);
+  const [notifPrefs, setNotifPrefs] = useState([true, true, true, false, true, false]);
+  const [accentColor, setAccentColor] = useState('#FF4D00');
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -110,7 +114,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="flex justify-end">
-            <button className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] text-white font-semibold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,77,0,0.3)] transition-all min-h-[44px]">
+            <button onClick={() => addToast({ type: 'success', title: 'Settings Saved', message: 'Your gym settings have been updated successfully.' })} className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] text-white font-semibold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,77,0,0.3)] transition-all min-h-[44px]">
               <Save size={18} />
               Save Changes
             </button>
@@ -123,7 +127,7 @@ export default function SettingsPage() {
         <div className="space-y-6 animate-fade-in">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">Membership Plans</h2>
-            <button className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] text-white text-sm font-medium flex items-center gap-2 hover:shadow-[0_0_15px_rgba(255,77,0,0.3)] transition-all min-h-[44px]">
+            <button onClick={() => addToast({ type: 'info', title: 'Add Plan', message: 'Custom plan creation coming soon!' })} className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] text-white text-sm font-medium flex items-center gap-2 hover:shadow-[0_0_15px_rgba(255,77,0,0.3)] transition-all min-h-[44px]">
               <Plus size={16} />
               Add Plan
             </button>
@@ -167,10 +171,10 @@ export default function SettingsPage() {
                   </div>
 
                   <div className="flex gap-2 pt-2">
-                    <button className="flex-1 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-sm text-neutral-300 hover:bg-white/[0.08] flex items-center justify-center gap-1.5 transition-colors min-h-[40px]">
+                    <button onClick={() => addToast({ type: 'info', title: 'Edit ' + plan.name, message: 'Plan editor coming soon!' })} className="flex-1 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-sm text-neutral-300 hover:bg-white/[0.08] flex items-center justify-center gap-1.5 transition-colors min-h-[40px]">
                       <Pencil size={14} /> Edit
                     </button>
-                    <button className="py-2 px-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 flex items-center justify-center transition-colors min-h-[40px]">
+                    <button onClick={() => addToast({ type: 'warning', title: 'Delete ' + plan.name + '?', message: 'Plan deletion requires confirmation.' })} className="py-2 px-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 flex items-center justify-center transition-colors min-h-[40px]">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -203,13 +207,13 @@ export default function SettingsPage() {
                   <p className="text-sm font-medium text-white">{item.title}</p>
                   <p className="text-xs text-neutral-500 mt-0.5">{item.desc}</p>
                 </div>
-                <button className={cn(
+                <button onClick={() => setNotifPrefs(prev => prev.map((v, i) => i === idx ? !v : v))} className={cn(
                   "w-11 h-6 rounded-full relative transition-colors duration-300 shrink-0",
-                  item.enabled ? "bg-[#FF4D00]/20 border border-[#FF4D00]/50" : "bg-[#222] border border-[#333]"
+                  notifPrefs[idx] ? "bg-[#FF4D00]/20 border border-[#FF4D00]/50" : "bg-[#222] border border-[#333]"
                 )}>
                   <div className={cn(
                     "absolute top-[2px] w-[18px] h-[18px] rounded-full transition-transform duration-300",
-                    item.enabled ? "bg-[#FF4D00] translate-x-[22px]" : "bg-neutral-500 translate-x-[2px]"
+                    notifPrefs[idx] ? "bg-[#FF4D00] translate-x-[22px]" : "bg-neutral-500 translate-x-[2px]"
                   )} />
                 </button>
               </div>
@@ -298,9 +302,10 @@ export default function SettingsPage() {
                 ].map((c) => (
                   <button
                     key={c.color}
+                    onClick={() => { setAccentColor(c.color); addToast({ type: 'success', title: c.label + ' Theme', message: 'Accent color updated to ' + c.label }); }}
                     className={cn(
                       "w-10 h-10 rounded-full border-2 transition-all hover:scale-110",
-                      c.color === "#FF4D00" ? "border-white ring-2 ring-white/20" : "border-transparent"
+                      c.color === accentColor ? "border-white ring-2 ring-white/20" : "border-transparent"
                     )}
                     style={{ backgroundColor: c.color }}
                     title={c.label}

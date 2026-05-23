@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/auth-context";
 import { cn } from "@/lib/utils";
 import { 
@@ -35,6 +35,7 @@ const NAV_ITEMS: NavItem[] = [
 
 export function Sidebar({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (val: boolean) => void }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { user, role, logout } = useAuth();
   
   const getIcon = (iconName: string) => {
@@ -139,7 +140,7 @@ export function Sidebar({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (va
         {/* Logout Button */}
         <div className="p-4 border-t border-white/[0.08]">
           <button
-            onClick={logout}
+            onClick={() => { logout(); router.push('/login'); }}
             className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all duration-200 w-full text-left"
           >
             <LogOut size={20} />

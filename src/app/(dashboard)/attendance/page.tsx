@@ -186,10 +186,10 @@ export default function AttendancePage() {
                     <div className="font-medium text-white">{record.memberName}</div>
                     <div className="text-xs text-neutral-500 font-mono">ID: {record.memberId}</div>
                   </td>
-                  <td className="p-4 font-mono text-sm text-neutral-300">
+                  <td className="p-4 font-mono text-sm text-neutral-300" suppressHydrationWarning>
                     {formatTime(record.checkInTime)}
                   </td>
-                  <td className="p-4 font-mono text-sm text-neutral-300">
+                  <td className="p-4 font-mono text-sm text-neutral-300" suppressHydrationWarning>
                     {formatTime(record.checkOutTime)}
                   </td>
                   <td className="p-4">

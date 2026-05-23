@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import {
   ArrowLeft, Phone, Mail, MapPin, Calendar, Target, Droplets, Ruler, Weight,
   TrendingUp, TrendingDown, MessageCircle, CreditCard, Dumbbell, Apple,
@@ -10,9 +11,6 @@ import {
 import { cn, formatCurrency, formatDate, formatPhone, getWhatsAppLink } from "@/lib/utils";
 import { MOCK_MEMBERS, MOCK_PAYMENTS, MOCK_WORKOUT_PLANS, MOCK_DIET_PLANS, MOCK_BODY_MEASUREMENTS } from "@/lib/mock-data";
 import { AreaChart, Area, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
-
-const member = MOCK_MEMBERS[0]; // Rahul Sharma
-const payments = MOCK_PAYMENTS.filter((p) => p.memberId === member.id);
 
 const attendanceStreak = [
   { day: "Mon", visited: true },
@@ -51,6 +49,11 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
 };
 
 export default function MemberProfilePage() {
+  const params = useParams();
+  const id = params?.id as string;
+  const member = MOCK_MEMBERS.find((m) => m.id === id) || MOCK_MEMBERS[0];
+  const payments = MOCK_PAYMENTS.filter((p) => p.memberId === member.id);
+
   const [activeSection, setActiveSection] = useState("overview");
 
   const sections = [

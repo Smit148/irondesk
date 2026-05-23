@@ -37,7 +37,10 @@ export function StatCard({ title, value, icon, trend, subtitle, className }: Sta
       
       <div className="relative z-10">
         <h3 className="text-sm font-medium text-neutral-400 mb-1">{title}</h3>
-        <p className="text-3xl font-bold font-mono tracking-tight text-white group-hover:text-[#FF4D00] transition-colors">
+        <p 
+          className="text-3xl font-bold font-mono tracking-tight text-white group-hover:text-[#FF4D00] transition-colors"
+          suppressHydrationWarning
+        >
           {value}
         </p>
         {subtitle && (

@@ -4,10 +4,12 @@ import React, { useState, useMemo } from "react";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { MOCK_PAYMENTS } from "@/lib/mock-data";
 import { Search, Download, Plus, AlertCircle, CheckCircle2, Clock } from "lucide-react";
+import { useToast } from "@/contexts/toast-context";
 
 export default function PaymentsPage() {
   const [activeTab, setActiveTab] = useState<"all" | "paid" | "due">("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const { addToast } = useToast();
 
   const filteredPayments = useMemo(() => {
     return MOCK_PAYMENTS.filter((payment) => {
@@ -57,11 +59,17 @@ export default function PaymentsPage() {
           <p className="text-sm text-neutral-400 mt-1">Manage member subscriptions and invoices.</p>
         </div>
         <div className="flex gap-3 w-full sm:w-auto">
-          <button className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] rounded-xl text-white font-medium transition-all duration-200 min-h-[44px]">
+          <button
+            onClick={() => addToast({ type: 'success', title: 'Export Started', message: 'Payment report will be downloaded shortly.' })}
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] rounded-xl text-white font-medium transition-all duration-200 min-h-[44px]"
+          >
             <Download className="w-4 h-4" />
             <span>Export</span>
           </button>
-          <button className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] rounded-xl text-white font-medium transition-all duration-200 hover:scale-[1.02] min-h-[44px]">
+          <button
+            onClick={() => addToast({ type: 'info', title: 'Collect Payment', message: 'Payment collection form coming soon!' })}
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-[#FF4D00] to-[#FF6B2C] rounded-xl text-white font-medium transition-all duration-200 hover:scale-[1.02] min-h-[44px]"
+          >
             <Plus className="w-4 h-4" />
             <span>Collect Payment</span>
           </button>
@@ -74,7 +82,7 @@ export default function PaymentsPage() {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-sm font-medium text-neutral-400">Total Collected</p>
-              <h3 className="text-2xl font-bold font-mono text-white mt-1">
+              <h3 className="text-2xl font-bold font-mono text-white mt-1" suppressHydrationWarning>
                 {formatCurrency(summary.totalCollected)}
               </h3>
             </div>
@@ -89,7 +97,7 @@ export default function PaymentsPage() {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-sm font-medium text-neutral-400">Pending Dues</p>
-              <h3 className="text-2xl font-bold font-mono text-white mt-1">
+              <h3 className="text-2xl font-bold font-mono text-white mt-1" suppressHydrationWarning>
                 {formatCurrency(summary.pendingDues)}
               </h3>
             </div>
@@ -104,7 +112,7 @@ export default function PaymentsPage() {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-sm font-medium text-neutral-400">Overdue Payments</p>
-              <h3 className="text-2xl font-bold font-mono text-red-400 mt-1">
+              <h3 className="text-2xl font-bold font-mono text-red-400 mt-1" suppressHydrationWarning>
                 {formatCurrency(summary.overdueDues)}
               </h3>
             </div>
@@ -205,11 +213,17 @@ export default function PaymentsPage() {
                     </td>
                     <td className="p-4 text-right">
                       {payment.status !== "paid" ? (
-                        <button className="text-sm font-medium text-[#FF4D00] hover:text-[#FF6B2C] transition-colors">
+                        <button
+                          onClick={() => addToast({ type: 'info', title: 'Collect from ' + payment.memberName, message: 'Payment of ' + formatCurrency(payment.amount) + ' collection coming soon!' })}
+                          className="text-sm font-medium text-[#FF4D00] hover:text-[#FF6B2C] transition-colors"
+                        >
                           Collect
                         </button>
                       ) : (
-                        <button className="text-sm font-medium text-neutral-400 hover:text-white transition-colors">
+                        <button
+                          onClick={() => addToast({ type: 'success', title: 'Receipt Generated', message: 'Receipt for ' + payment.memberName + ' downloaded.' })}
+                          className="text-sm font-medium text-neutral-400 hover:text-white transition-colors"
+                        >
                           Receipt
                         </button>
                       )}

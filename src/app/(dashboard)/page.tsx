@@ -309,7 +309,7 @@ export default function Dashboard() {
                     </p>
                     <div className="flex items-center gap-1.5 mt-1.5">
                       <Clock className="w-3.5 h-3.5 text-neutral-500" />
-                      <span className="text-xs text-neutral-500 font-mono">{formatTime(activity.time)}</span>
+                      <span className="text-xs text-neutral-500 font-mono" suppressHydrationWarning>{formatTime(activity.time)}</span>
                     </div>
                   </div>
                   <div className="hidden sm:flex px-2 py-1 bg-white/[0.03] rounded-lg border border-white/[0.05] text-[10px] uppercase tracking-wider font-semibold text-neutral-500 group-hover:text-neutral-300 group-hover:border-white/[0.1] transition-all">
